@@ -1,0 +1,17 @@
+name: Demo reminders
+
+# Asks hydrakey.us to send any demo reminder emails that are due.
+# The endpoint only sends each reminder once, so running it often is safe.
+# Lives in this public repo so GitHub Actions minutes are free.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send due reminders
+        run: curl -fsS --max-time 60 https://hydrakey.us/api/reminders
